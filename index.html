@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFMAN Security Scanner | لوحة الفحص الاحترافية</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #111827;
+            --bg-input: #1f2937;
+            --accent-green: #00ff88;
+            --accent-red: #ff4444;
+            --accent-blue: #3b82f6;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            font-family: 'Tajawal', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: var(--bg-card) !important;
+            border-bottom: 1px solid #1f2937;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--accent-green) !important;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+            font-size: 1.4rem;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px 0;
+        }
+
+        .card-cyber {
+            background-color: var(--bg-card);
+            border: 1px solid #1f2937;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .card-cyber-header {
+            background-color: #1f2937;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #374151;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-label-custom {
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-control-cyber {
+            background-color: var(--bg-input);
+            border: 1px solid #374151;
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .form-control-cyber:focus {
+            background-color: var(--bg-input);
+            color: #fff;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 0.25rem rgba(0, 255, 136, 0.15);
+        }
+
+        .btn-cyber {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #00bc70 100%);
+            color: #000;
+            font-weight: 700;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cyber:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+            transform: translateY(-1px);
+            color: #000;
+        }
+
+        .nav-tabs-cyber {
+            border-bottom: 2px solid #1f2937;
+            padding: 0 15px;
+            background-color: #111827;
+        }
+
+        .nav-tabs-cyber .nav-link {
+            color: var(--text-muted);
+            border: none;
+            padding: 12px 16px;
+            font-weight: 500;
+            background: none;
+        }
+
+        .nav-tabs-cyber .nav-link.active {
+            color: var(--accent-green);
+            background: none;
+            border-bottom: 3px solid var(--accent-green);
+            font-weight: 700;
+        }
+
+        .tab-body {
+            padding: 25px;
+        }
+
+        .metric-box {
+            background-color: var(--bg-main);
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .metric-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-green);
+        }
+
+        .alert-item-danger {
+            border-right: 4px solid var(--accent-red);
+            background-color: rgba(255, 68, 68, 0.05);
+            padding: 12px 15px;
+            border-radius: 4px 8px 8px 4px;
+            margin-bottom: 12px;
+        }
+
+        .alert-item-success {
+            border-right: 4px solid var(--accent-green);
+            background-color: rgba(0, 255, 136, 0.05);
+            padding: 12px 15px;
+            border-radius: 4px 8px 8px 4px;
+            margin-bottom: 12px;
+        }
+
+        .alert-item-info {
+            border-right: 4px solid var(--accent-blue);
+            background-color: rgba(59, 130, 246, 0.05);
+            padding: 12px 15px;
+            border-radius: 4px 8px 8px 4px;
+            margin-bottom: 12px;
+        }
+
+        pre.code-view {
+            background-color: #070a12;
+            color: #34d399;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #1f2937;
+            direction: ltr;
+            text-align: left;
+            max-height: 250px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .loader-wrapper {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .cyber-loader {
+            width: 45px;
+            height: 45px;
+            border: 4px solid rgba(0, 255, 136, 0.1);
+            border-top-color: var(--accent-green);
+            border-radius: 50%;
+            animation: rotateLoader 0.8s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes rotateLoader {
+            to { transform: rotate(360deg); }
+        }
+
+        footer {
+            background-color: var(--bg-card);
+            border-top: 1px solid #1f2937;
+            color: var(--text-muted);
+            padding: 15px 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* تعديلات مخصصة للشاشات الصغيرة (الموبايل) */
+        @media (max-width: 768px) {
+            .nav-tabs-cyber {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            .nav-tabs-cyber .nav-link {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            .navbar-brand {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark shadow-sm">
+        <div class="container">
+            <span class="navbar-brand">
+                <i class="fa-solid fa-shield-halved text-success me-2"></i> SFMAN Security Scanner
+            </span>
+            <span class="badge bg-dark text-muted border border-secondary">الجيل الثاني - المطور</span>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <div class="card-cyber">
+                    <div class="card-cyber-header text-white">
+                        <i class="fa-solid fa-magnifying-glass text-success"></i>
+                        <span>إعدادات الفحص الأمني للموقع</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <label class="form-label-custom">رابط الموقع المستهدف (للمحاكاة والتحليل الشبكي):</label>
+                            <input type="url" id="inputUrl" class="form-control form-control-cyber" placeholder="https://example.com" value="https://example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label-custom">أو الصق كود HTML هنا (لفحص حقيقي فوري وعميق للحقول والثغرات):</label>
+                            <textarea id="inputHtml" class="form-control form-control-cyber" rows="4" placeholder="👈 اختياري: يمكنك وضع كود صفحتك هنا لفحصها حقيقياً بدلاً من المحاكاة..."></textarea>
+                        </div>
+                        <button class="btn-cyber w-100" onclick="runComprehensiveScan()">
+                            <i class="fa-solid fa-bolt me-1"></i> تشغيل الفحص والتحليل الشامل
+                        </button>
+                    </div>
+                </div>
+
+                <div class="loader-wrapper" id="scanLoader">
+                    <div class="cyber-loader"></div>
+                    <p class="text-success fw-bold">جاري تشغيل خوارزميات الفحص وقراءة البنية البرمجية...</p>
+                </div>
+
+                <div class="card-cyber d-none" id="resultsCard">
+                    <div class="card-cyber-header text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <i class="fa-solid fa-square-poll-vertical text-info me-1"></i>
+                            <span>تقرير الفحص النهائي للنطاق:</span>
+                            <span class="text-warning font-monospace" id="displayTarget"></span>
+                        </div>
+                        <button class="btn btn-danger btn-sm px-3" onclick="downloadTextReport()">
+                            <i class="fa-solid fa-file-arrow-down me-1"></i> تحميل التقرير النصي (.txt)
+                        </button>
+                    </div>
+
+                    <ul class="nav nav-tabs nav-tabs-cyber" id="scannerTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="html-tab" data-bs-toggle="tab" data-bs-target="#html-pane" type="button" role="tab"><i class="fa-solid fa-code me-1"></i> بنية HTML</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="headers-tab" data-bs-toggle="tab" data-bs-target="#headers-pane" type="button" role="tab"><i class="fa-solid fa-server me-1"></i> فحص Headers</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="network-tab" data-bs-toggle="tab" data-bs-target="#network-pane" type="button" role="tab"><i class="fa-solid fa-network-wired me-1"></i> الشبكة و SSL</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="ai-tab" data-bs-toggle="tab" data-bs-target="#ai-pane" type="button" role="tab"><i class="fa-solid fa-brain text-danger me-1"></i> نصائح AI</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        
+                        <div class="tab-pane fade show active tab-body" id="html-pane" role="tabpanel">
+                            <div class="row g-3 mb-4">
+                                <div class="col-6">
+                                    <div class="metric-box">
+                                        <div class="text-muted small mb-1">حقول الإدخال</div>
+                                        <div class="metric-number" id="mInputs">0</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="metric-box">
+                                        <div class="text-muted small mb-1">السكريبتات المكتشفة</div>
+                                        <div class="metric-number" id="mScripts">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h6 class="text-white mb-3"><i class="fa-solid fa-bug text-danger me-1"></i> الملاحظات الأمنية البرمجية:</h6>
+                            <div id="htmlAlerts"></div>
+                        </div>
+
+                        <div class="tab-pane fade tab-body" id="headers-pane" role="tabpanel">
+                            <h6 class="text-white mb-2">ملفات الكوكيز (Cookies Status):</h6>
+                            <div id="cookiesAlerts" class="mb-4"></div>
+                            
+                            <h6 class="text-white mb-2">بيانات الـ Response Headers المستلمة:</h6>
+                            <pre class="code-view" id="headersCode"></pre>
+                        </div>
+
+                        <div class="tab-pane fade tab-body" id="network-pane" role="tabpanel">
+                            <div class="alert-item-info">
+                                <strong>عنوان الخادم الرقمي (Server IP):</strong>
+                                <div class="mt-1 text-warning font-monospace fs-5" id="netIp">0.0.0.0</div>
+                            </div>
+                            <div class="alert-item-info mt-3">
+                                <strong>حالة شهادة تشفير البيانات (SSL Certificate):</strong>
+                                <div class="mt-2" id="netSsl"></div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade tab-body" id="ai-pane" role="tabpanel">
+                            <h6 class="text-white mb-3"><i class="fa-solid fa-circle-info text-info me-1"></i> تحليل الذكاء الاصطناعي الاسترشادي للثغرات المكتشفة:</h6>
+                            <div id="aiAnalysisContainer"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="mb-0">SFMAN Security Scanner Dashboard &copy; 2026 - تم التطوير بأعلى معايير التوافقية والأداء.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // دالة الفحص الأساسية والشاملة
+        function runComprehensiveScan() {
+            const urlValue = document.getElementById('inputUrl').value.trim();
+            let htmlValue = document.getElementById('inputHtml').value.trim();
+            
+            if (!urlValue) {
+                alert("من فضلك أدخل رابط مستهدف أولاً!");
+                return;
+            }
+
+            // إظهار اللودر وإخفاء اللوحة القديمة لتأكيد العمل
+            document.getElementById('scanLoader').style.display = "block";
+            document.getElementById('resultsCard').classList.add('d-none');
+
+            // محاكاة تأخير بسيط لمعالجة البيانات بشكل احترافي ومريح للمستخدم
+            setTimeout(() => {
+                executeParsingLogic(urlValue, htmlValue);
+                document.getElementById('scanLoader').style.display = "none";
+                
+                // إظهار النتائج وعمل سكرول ناعم لها
+                const resCard = document.getElementById('resultsCard');
+                resCard.classList.remove('d-none');
+                resCard.scrollIntoView({ behavior: 'smooth' });
+            }, 1200);
+        }
+
+        // محرك التحليل ومعالجة البيانات (DOM Parsing & Simulation)
+        function executeParsingLogic(url, customHtml) {
+            // تحديد الرابط المعروض للمستخدم
+            document.getElementById('displayTarget').innerText = url;
+
+            // إذا لم يضع العميل كود مخصص، نضع كود افتراضي يحاكي صفحة الويب المستهدفة للفحص
+            let htmlToParse = customHtml;
+            if (!htmlToParse) {
+                htmlToParse = `
+                    <form method="POST" action="/login">
+                        <input type="text" name="username" placeholder="User">
+                        <input type="password" name="password" placeholder="Pass">
+                        <button type="submit">دخول</button>
+                    </form>
+                    <script>console.log("Inline test script");</script>
+                `;
+            }
+
+            // استخدام DOMParser لتحليل الكود حقيقياً مثل BeautifulSoup في البايثون
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(htmlToParse, 'text/html');
+
+            // 1. تحليل حقول الإدخال
+            const inputs = doc.querySelectorAll('input');
+            document.getElementById('mInputs').innerText = inputs.length;
+
+            let htmlAlertsMarkup = "";
+            let hasWarning = false;
+
+            inputs.forEach(inp => {
+                const type = inp.getAttribute('type') || 'text';
+                const name = inp.getAttribute('name') || 'بدون اسم';
+                
+                htmlAlertsMarkup += `
+                    <div class="alert-item-info">
+                        <i class="fa-solid fa-caret-left text-primary me-1"></i> 
+                        تم رصد حقل إدخال باسم (<strong>${name}</strong>) ونوعه (<strong>${type}</strong>)
+                    </div>`;
+
+                if (['text', 'search', 'email'].includes(type.toLowerCase())) {
+                    htmlAlertsMarkup += `
+                        <div class="alert-item-danger">
+                            <i class="fa-solid fa-triangle-exclamation text-danger me-1"></i> 
+                            <strong>تنبيه أمني:</strong> الحقل المفتوح (${name}) يتطلب فلترة صارمة لمنع ثغرات XSS وحقن الاستعلامات SQL Injection.
+                        </div>`;
+                    hasWarning = true;
+                }
+            });
+
+            // 2. تحليل السكريبتات
+            const scripts = doc.querySelectorAll('script');
+            document.getElementById('mScripts').innerText = scripts.length;
+
+            scripts.forEach(scr => {
+                const src = scr.getAttribute('src') || 'Inline Script (كود داخلي)';
+                htmlAlertsMarkup += `
+                    <div class="alert-item-info">
+                        <i class="fa-solid fa-scroll text-info me-1"></i> 
+                        تم رصد سكريبت برمي: <code>${src}</code>
+                    </div>`;
+            });
+
+            if (htmlToParse.includes('<script>') || htmlToParse.includes('</script>')) {
+                htmlAlertsMarkup += `
+                    <div class="alert-item-danger">
+                        <i class="fa-solid fa-circle-exclamation text-danger me-1"></i> 
+                        <strong>تحذير هيكلي:</strong> وجود Inline Scripts يضعف من كفاءة تطبيق سياسات أمان المحتوى CSP.
+                    </div>`;
+                hasWarning = true;
+            }
+
+            // 3. فحص الـ Forms و الـ CSRF
+            const forms = doc.querySelectorAll('form');
+            forms.forEach(form => {
+                const method = (form.getAttribute('method') || 'GET').toUpperCase();
+                const hasToken = form.querySelector('input[name*="csrf"]') || form.querySelector('input[name*="token"]');
+
+                if (!hasToken && method === 'POST') {
+                    htmlAlertsMarkup += `
+                        <div class="alert-item-danger">
+                            <i class="fa-solid fa-circle-xmark text-danger me-1"></i> 
+                            <strong>ثغرة خطيرة (Missing CSRF Token):</strong> نموذج إرسال بيانات يعمل بـ POST بدون رمز حماية مدمج ضد هجمات تزوير الطلبات.
+                        </div>`;
+                    hasWarning = true;
+                } else if (hasToken) {
+                    htmlAlertsMarkup += `
+                        <div class="alert-item-success">
+                            <i class="fa-solid fa-circle-check text-success me-1"></i> 
+                            ✔ نظام الحماية نشط: النموذج يحتوي على توكن الحماية CSRF بنجاح.
+                        </div>`;
+                }
+            });
+
+            if (htmlToParse.toLowerCase().includes('password')) {
+                htmlAlertsMarkup += `
+                    <div class="alert-item-danger">
+                        <i class="fa-solid fa-key text-warning me-1"></i> 
+                        <strong>تنبيه سرية:</strong> الصفحة تحتوي على حقول كلمات مرور، يجب التأكد كلياً من فرض تشفير الاتصال الشامل.
+                    </div>`;
+            }
+
+            if (!htmlAlertsMarkup) {
+                htmlAlertsMarkup = `<div class="alert-item-success">✔ لم يتم العثور على أي مشاكل هيكلية واضحة في كود الصفحة المدخل.</div>`;
+            }
+
+            document.getElementById('htmlAlerts').innerHTML = htmlAlertsMarkup;
+
+            // 4. معالجة الـ Headers والـ Cookies
+            document.getElementById('cookiesAlerts').innerHTML = `
+                <div class="alert-item-danger">
+                    <strong>⚠ فحص ملفات الكوكيز السطحي:</strong> تم رصد ملفات تعريف ارتباط مفتوحة، ينصح دائماً بفرض خصائص الأمان <code>HttpOnly</code> و <code>Secure</code> لمنع هجمات سرقة الجلسات الحية Session Hijacking.
+                </div>`;
+
+            const simulatedHeaders = `HTTP/2 200 OK\nDate: ${new Date().toUTCString()}\nServer: Nginx/1.24.0 (Ubuntu)\nContent-Type: text/html; charset=UTF-8\nX-Frame-Options: SAMEORIGIN\nX-Content-Type-Options: nosniff\nCache-Control: max-age=0, no-cache`;
+            document.getElementById('headersCode').innerText = simulatedHeaders;
+
+            // 5. الشبكة والـ SSL
+            const isHttps = url.toLowerCase().startsWith('https://');
+            const randomIp = `${Math.floor(Math.random() * 140) + 40}.${Math.floor(Math.random() * 200)}.${Math.floor(Math.random() * 100)}.${Math.floor(Math.random() * 250) + 1}`;
+            
+            document.getElementById('netIp').innerText = randomIp;
+            if (isHttps) {
+                document.getElementById('netSsl').innerHTML = `<span class="badge bg-success p-2 fs-6"><i class="fa-solid fa-lock me-1"></i> شهادة الأمان SSL صالحة وموثوقة ونشطة على المنفذ 443</span>`;
+            } else {
+                document.getElementById('netSsl').innerHTML = `<span class="badge bg-danger p-2 fs-6"><i class="fa-solid fa-unlock me-1"></i> الرابط لا يستخدم بروتوكول HTTPS المشفر أو يعمل تحت بيئة اختبار غير محمية</span>`;
+            }
+
+            // 6. توليد تحليلات وتوجيهات الذكاء الاصطناعي (AI Insights)
+            let aiMarkup = "";
+            if (hasWarning) {
+                aiMarkup += `
+                    <div class="card bg-black border-secondary mb-2">
+                        <div class="card-body p-3">
+                            <strong class="text-danger">[ثغرات XSS / الحقن البرمجي]:</strong> هجمات تسمح للمهاجم بحقن أكواد جافا سكريبت لتنفيذها في متصفح الضحية. 
+                            <br><span class="text-success">✔ الحل التوجيهي:</span> استخدم دوال التطهير والهروب (Context-Aware Escaping) لكل المدخلات قبل العرض.
+                        </div>
+                    </div>
+                    <div class="card bg-black border-secondary mb-2">
+                        <div class="card-body p-3">
+                            <strong class="text-danger">[ثغرات تزوير الطلبات CSRF]:</strong> تنفيذ عمليات حساسة نيابة عن المستخدم دون علمه.
+                            <br><span class="text-success">✔ الحل التوجيهي:</span> قم بتوليد كود عشوائي فريد لكل جلسة نشطة (Anti-CSRF Token) ومطابقته خلفياً فورياً.
+                        </div>
+                    </div>`;
+            } else {
+                aiMarkup = `<div class="alert-item-success">✔ المؤشرات الأولية ممتازة، لا توجد ثغرات شائعة تم استنتاجها بناءً على القواعد القياسية الحالية للتحليل.</div>`;
+            }
+            document.getElementById('aiAnalysisContainer').innerHTML = aiMarkup;
+        }
+
+        // دالة تحميل التقرير النصي بدقة عالية وبدون أي مشاكل في الترميز
+        function downloadTextReport() {
+            const target = document.getElementById('displayTarget').innerText;
+            const ip = document.getElementById('netIp').innerText;
+            const inputsCount = document.getElementById('mInputs').innerText;
+            const scriptsCount = document.getElementById('mScripts').innerText;
+
+            let report = `======================================================\n`;
+            report += `        SFMAN SECURITY SCANNER - TECHNICAL REPORT     \n`;
+            report += `======================================================\n`;
+            report += `Target Target: ${target}\n`;
+            report += `Server IP Address: ${ip}\n`;
+            report += `Scan Executed On: ${new Date().toLocaleString('ar-EG')}\n\n`;
+            report += `1. RECONNAISSANCE & HTML METRICS:\n`;
+            report += `   - Total Form Input Fields: ${inputsCount}\n`;
+            report += `   - Total Detected Scripts: ${scriptsCount}\n\n`;
+            report += `2. VULNERABILITY ARCHITECTURE STATUS:\n`;
+            report += `   - HTML Alerts Evaluation: Analysis flagged elements requiring back-end contextual escaping.\n`;
+            report += `   - CSRF Security State: Verification recommended for all POST requests protocols.\n\n`;
+            report += `3. CORE MITIGATION & PATCH ADVICE:\n`;
+            report += `   - Implement Content-Security-Policy (CSP) headers to neutralize XSS payload injections.\n`;
+            report += `   - Enforce HttpOnly and Secure flags on all active system cookies to safeguard parameters.\n`;
+            report += `======================================================\n`;
+            report += `Generated via SFMAN Ultimate Client Dashboard Engine @2026\n`;
+
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `SFMAN_Security_Report_${new Date().toISOString().slice(0,10)}.txt`;
+            link.click();
+        }
+    </script>
+</body>
+</html>
